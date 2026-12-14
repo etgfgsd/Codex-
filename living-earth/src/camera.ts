@@ -2,7 +2,7 @@ import * as T from 'three'
 import {height,clamp,type Point} from './terrain'
 export class View{
  camera=new T.PerspectiveCamera(45,1,.09,1800)
- target=new T.Vector3(0,1,0);yaw=-.47;pitch=.58;range=innerWidth<700?46:34;follow?:Point;cinema=false;keys=new Set<string>()
+ target=new T.Vector3(0,1,0);yaw=.46;pitch=.54;range=innerWidth<700?46:37;follow?:Point;cinema=false;keys=new Set<string>()
  constructor(canvas:HTMLCanvasElement,tap:(x:number,y:number)=>void){
  let touches=new Map<number,PointerEvent>(),moved=0
  canvas.oncontextmenu=e=>e.preventDefault()

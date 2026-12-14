@@ -11,16 +11,16 @@ export function landscape(scene:T.Scene,w:World){
  pos.setXYZ(i,x,y,z);g.attributes.uv.setXY(i,x/8,z/8)
  const a=.5+.25*Math.sin(x*.26+z*.2)+.25*Math.sin(z*.41-x*.11)
  colors.push(.52+a*.7,.87+a*.24,.52+a*.18)}
- g.setIndex(Array.from(g.index!.array).reverse());g.computeVertexNormals();g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ g.computeVertexNormals();g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
  const canvas=document.createElement('canvas');canvas.width=canvas.height=1024
  const ctx=canvas.getContext('2d')!,path=new T.CanvasTexture(canvas);path.flipY=false
  function repaint(){
  ctx.save();ctx.fillStyle='black';ctx.fillRect(0,0,1024,1024);ctx.translate(512,512);ctx.scale(4,4)
  const circle=(x:number,z:number,r:number,a:number)=>{
- let grad=ctx.createRadialGradient(x,z,r*.3,x,z,r);grad.addColorStop(0,'rgba(255,255,255,'+a+')');grad.addColorStop(1,'transparent');ctx.fillStyle=grad;ctx.fillRect(x-r,z-r,r*2,r*2)}
- for(let z=-100;z<100;z+=.65)circle(Math.sin(z*.12)*2.6,z,1.9,.65)
+ let grad=ctx.createRadialGradient(x,z,r*.3,x,z,r);grad.addColorStop(0,'rgba(255,255,255,'+a+')');grad.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=grad;ctx.fillRect(x-r,z-r,r*2,r*2)}
+ for(let z=-100;z<100;z+=.65)circle(Math.sin(z*.12)*2.6,z,2.3,.81)
  for(let b of w.sites)circle(b.x,b.z,b.type==='Road'?1:5,.96)
- circle(0,1,8,.85)
+ circle(0,1,9,.96)
  for(const k in w.trails){let [x,z]=k.split(',').map(Number);circle(x,z,1.12,clamp(w.trails[k]/18))}
  ctx.restore();path.needsUpdate=true}
  repaint()
@@ -44,7 +44,7 @@ export function landscape(scene:T.Scene,w:World){
  diffuseColor.rgb+=vec3(.11,.16,.19)*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);
  `)}
  const wg=new T.PlaneGeometry(1,1,1,1000)
- for(let i=0;i<wg.attributes.position.count;i++){let z=Math.floor(i/2)*2-1000;wg.attributes.position.setXYZ(i,river(z,w.seed)+(i%2?-10:10),0,z)}
+ for(let i=0;i<wg.attributes.position.count;i++){let z=Math.floor(i/2)*2-1000;wg.attributes.position.setXYZ(i,river(z,w.seed)+(i%2?10:-10),0,z)}
  wg.computeVertexNormals();const water=new T.Mesh(wg,waterMat);water.receiveShadow=true;scene.add(water)
  const rnd=random(w.seed),dummy=new T.Object3D(),stone=new T.InstancedMesh(new T.DodecahedronGeometry(1,1),new T.MeshStandardMaterial({color:0x918778}),520)
  for(let i=0;i<520;i++){

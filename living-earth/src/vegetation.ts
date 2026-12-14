@@ -28,7 +28,8 @@ export function vegetation(scene:T.Scene,w:World){
  for(let a=-u;a<=u;a++)for(let b=-u;b<=u;b++){
  for(let i of bins.get((Math.floor(target.x/64)+a)+','+(Math.floor(target.z/64)+b))||[]){
  const t=w.woods[i],d=dist(t,target)
- if(d>r||w.cut[i]||d>110&&i%2||d<90&&w.sites.some(s=>dist(s,t)<4.8))continue
+ if(d>r||w.cut[i]||d>90&&i%3||d<90&&w.sites.some(s=>dist(s,t)<4.8))continue
+ const toward=(t.x-target.x)*Math.sin(yaw)+(t.z-target.z)*Math.cos(yaw);if(toward>3&&toward<range+4&&Math.abs((t.x-target.x)*Math.cos(yaw)-(t.z-target.z)*Math.sin(yaw))<Math.min(13,range*.44))continue
  const mesh=forest[t.type]
  for(let j=0;j<(d<52&&quality?2:1);j++){
  dummy.position.set(t.x,height(t.x,t.z,w.seed)-.16,t.z);dummy.rotation.set(0,yaw+(j?1.52:0),0);dummy.scale.setScalar(t.h);dummy.updateMatrix();mesh.setMatrixAt(mesh.count++,dummy.matrix)}
