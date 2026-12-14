@@ -1,0 +1,110 @@
+[
+  {
+    "source": "https://polyhaven.com/a/reed_roof_04",
+    "creator": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "location": "public/assets/reed_roof_04.webp",
+    "modifications": "1k diffuse resized to 768 WebP"
+  },
+  {
+    "source": "https://polyhaven.com/a/plastered_stone_wall",
+    "creator": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "location": "public/assets/plastered_stone_wall.webp",
+    "modifications": "1k diffuse resized to 768 WebP"
+  },
+  {
+    "source": "https://polyhaven.com/a/grey_roof_tiles",
+    "creator": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "location": "public/assets/grey_roof_tiles.webp",
+    "modifications": "1k diffuse resized to 768 WebP"
+  },
+  {
+    "source": "https://polyhaven.com/a/clay_plaster",
+    "creator": {
+      "Amal Kumar": "All"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "location": "public/assets/clay_plaster.webp",
+    "modifications": "1k diffuse resized to 768 WebP"
+  },
+  {
+    "source": "https://polyhaven.com/a/grass_path_2",
+    "creator": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "location": "public/assets/grass_path_2.webp",
+    "modifications": "1k diffuse resized to 768 WebP"
+  },
+  {
+    "source": "https://polyhaven.com/a/grass_ground",
+    "creator": {
+      "Charlotte Baglioni": "All"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "location": "public/assets/grass_ground.webp",
+    "modifications": "1k diffuse resized to 768 WebP"
+  },
+  {
+    "source": "https://polyhaven.com/a/sparse_grass",
+    "creator": {
+      "Amal Kumar": "All"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "location": "public/assets/sparse_grass.webp",
+    "modifications": "1k diffuse resized to 768 WebP"
+  },
+  {
+    "source": "https://polyhaven.com/a/oak_wood_planks",
+    "creator": {
+      "Dimitrios Savva": "All"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "location": "public/assets/oak_wood_planks.webp",
+    "modifications": "1k diffuse resized to 768 WebP"
+  },
+  {
+    "source": "https://polyhaven.com/a/tree_small_02",
+    "creator": {
+      "Rico Cilliers": "All"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "location": "public/assets/tree_small_02.webp",
+    "modifications": "Blender orthographic render, trimmed WebP"
+  },
+  {
+    "source": "https://polyhaven.com/a/fir_tree_01",
+    "creator": {
+      "Rob Tuytel": "photography",
+      "Rico Cilliers": "modeling"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "location": "public/assets/fir_tree_01.webp",
+    "modifications": "Blender orthographic render, trimmed WebP"
+  },
+  {
+    "source": "https://polyhaven.com/a/pine_tree_01",
+    "creator": {
+      "Rob Tuytel": "photography",
+      "Rico Cilliers": "modeling"
+    },
+    "license": "CC0 https://polyhaven.com/license",
+    "location": "public/assets/pine_tree_01.webp",
+    "modifications": "Blender orthographic render, trimmed WebP"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/3dobjs/base.obj",
+    "creator": "Data Collection AB, Joel Palmius, Jonas Hauquier",
+    "license": "CC0 (OBJ header)",
+    "modifications": "Extracted head, triangulated, quantized",
+    "location": "public/assets/head.bin"
+  }
+]
