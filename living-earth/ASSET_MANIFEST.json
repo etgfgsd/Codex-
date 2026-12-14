@@ -106,5 +106,26 @@
     "license": "CC0 (OBJ header)",
     "modifications": "Extracted head, triangulated, quantized",
     "location": "public/assets/head.bin"
+  },
+  {
+    "source": "https://www.npmjs.com/package/@fontsource/alegreya",
+    "creator": "The Alegreya Project Authors",
+    "license": "SIL OFL 1.1 see public/legal/alegreya.txt",
+    "modifications": "Subset bundled through Vite",
+    "location": "node_modules/@fontsource/alegreya"
+  },
+  {
+    "source": "https://www.npmjs.com/package/@fontsource/cinzel",
+    "creator": "The Cinzel Project Authors",
+    "license": "SIL OFL 1.1 see public/legal/cinzel.txt",
+    "modifications": "Subset bundled through Vite",
+    "location": "node_modules/@fontsource/cinzel"
+  },
+  {
+    "source": "https://www.npmjs.com/package/lucide",
+    "creator": "Lucide and Feather contributors",
+    "license": "ISC and MIT see public/legal/lucide.txt",
+    "modifications": "Subset bundled through Vite",
+    "location": "node_modules/lucide"
   }
 ]

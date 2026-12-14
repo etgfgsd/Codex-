@@ -1,16 +1,13 @@
 {
   "name": "living-earth",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Living Earth, a browser-based medieval settlement simulation",
   "scripts": {
-    "test": "node --experimental-strip-types --test test/*.ts",
-    "build": "tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types test/world.ts",
+    "build": "tsc --noEmit && vite build --base=./ && node offline.mjs",
     "dev": "vite"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "type": "module",
   "dependencies": {
     "@fontsource/alegreya": "^5.3.1",
@@ -24,5 +21,6 @@
     "prettier": "^3.10.3",
     "typescript": "^7.0.2",
     "vite": "^8.4.3"
-  }
+  },
+  "private": true
 }

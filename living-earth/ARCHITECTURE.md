@@ -1,0 +1,10 @@
+# Runtime architecture
+
+The Vite entry in src/main.ts loads shared resources asynchronously. Its animation frame callback accumulates scaled seconds and advances World in fixed 0.05-second steps. A 0.3-second frame cap prevents long catch-up bursts after suspension. Rendering reads the resulting state. Camera motion uses unscaled elapsed time.
+
+- terrain.ts generates seeded elevations, channel centerline and tree positions. landscape.ts builds the variable-density terrain, wear texture, river shader and rock instances. vegetation.ts indexes trees in 64-meter bins and fills instance buffers around the viewpoint.
+- simulation.ts owns time, weather state, settlement policy and task decisions. citizens.ts defines individual state. construction.ts defines sites, doors and remaining requirements. economy.ts holds recipes, stock and costs. navigation.ts checks direct travel and falls back to a greedy four-neighbor search with a bounded expansion count.
+- World.choose assigns the next trip at a task boundary. Work input leaves stock on pickup. Construction reserves one unit per builder. The unit contributes progress only after arrival and work. A producer carries output until delivery. World.step advances walking distance, deadlines, crop stages and needs.
+- assets.ts loads local WebP and a binary indexed head. The head layout is a little-endian uint16 vertex count, signed int16 XYZ triples, then uint16 triangle indices. animation.ts evaluates local bone transforms, then streams world matrices to geometry pools. architecture.ts combines static geometry by material per construction stage.
+- render.ts owns the WebGL renderer, selection rays, scene lifetime, graphics settings and dynamic lighting. weather.ts supplies sky, chimney emissions and window lights. camera.ts handles gestures and follow. ui.ts owns player commands, inspection and diagnostics. audio.ts creates the sound graph after a user gesture.
+- save.ts stores plain JSON without generated trees or indices. Rebuilding from the original seed preserves stable tree identifiers. No account synchronization or migration layer. Changes to generation order require a save migration.
